@@ -1,6 +1,6 @@
 ---
-description: Welcome to your team’s developer platform
-icon: house
+description: Documentación mínima del servidor FiveM
+icon: server
 layout:
   width: wide
   title:
@@ -8,7 +8,7 @@ layout:
   description:
     visible: true
   tableOfContents:
-    visible: false
+    visible: true
   outline:
     visible: false
   pagination:
@@ -19,84 +19,95 @@ layout:
     visible: true
 ---
 
-# Developer Platform
+# Servidor FiveM
 
-<button type="button" class="button primary" data-action="ask" data-icon="gitbook-assistant">Ask a question...</button>
+## Descripción
 
-<button type="button" class="button secondary" data-action="ask" data-query="How do I get started?" data-icon="rocket-launch">Get started</button><button type="button" class="button secondary" data-action="ask" data-query="How do I authenticate with the developer platform?" data-icon="key">Authenticate</button><button type="button" class="button secondary" data-action="ask" data-query="How do I integrate with my stack?" data-icon="code">Integrate</button><button type="button" class="button secondary" data-action="ask" data-query="How do I contribute?" data-icon="code-pull-request">Contribute</button>
+Documentación mínima para configurar e iniciar un servidor FiveM.
 
-&#x20;
+## Requisitos
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><h4><i class="fa-leaf" style="color:$primary;">:leaf:</i></h4></td><td><strong>No code</strong></td><td>Get started with the developer platform in 5 minutes.</td><td><a href="https://app.gitbook.com/o/DaDQkGCM7r2TghFSBFLQ/s/yE16Xb3IemPxJWydtPOj/">https://app.gitbook.com/o/DaDQkGCM7r2TghFSBFLQ/s/yE16Xb3IemPxJWydtPOj/</a></td><td><a href=".gitbook/assets/no-code.jpg">no-code.jpg</a></td></tr><tr><td><h4><i class="fa-server" style="color:$primary;">:server:</i></h4></td><td><strong>Hosted</strong></td><td>Learn more about hosting the developer platform.</td><td><a href="https://app.gitbook.com/o/DaDQkGCM7r2TghFSBFLQ/s/yE16Xb3IemPxJWydtPOj/">https://app.gitbook.com/o/DaDQkGCM7r2TghFSBFLQ/s/yE16Xb3IemPxJWydtPOj/</a></td><td><a href=".gitbook/assets/hosted.jpg">hosted.jpg</a></td></tr><tr><td><h4><i class="fa-terminal" style="color:$primary;">:terminal:</i></h4></td><td><strong>API reference</strong></td><td>Browse, test, and implement APIs.</td><td><a href="https://app.gitbook.com/o/DaDQkGCM7r2TghFSBFLQ/s/M9ty6FYa3j98VSBHF9LN/">https://app.gitbook.com/o/DaDQkGCM7r2TghFSBFLQ/s/M9ty6FYa3j98VSBHF9LN/</a></td><td><a href=".gitbook/assets/api-reference.jpg">api-reference.jpg</a></td></tr></tbody></table>
+- Windows o Linux con FiveM Server instalado.
+- Una copia de `server.cfg` en la carpeta raíz del servidor.
+- Recursos (`resources/`) con scripts y configuraciones necesarios.
+- Base de datos MySQL o MariaDB si usas un framework como ESX o QB.
 
-&#x20;
+## Instalación básica
 
-&#x20;
+1. Clona o copia este repositorio en la carpeta del servidor FiveM.
+2. Verifica que exista la carpeta `resources/`.
+3. Agrega tus recursos de servidor dentro de `resources/`.
+4. Asegúrate de tener `server.cfg` en la raíz del servidor.
 
-{% columns %}
-{% column width="50%" %}
-## Get started in minutes
+## Configuración del servidor
 
-Make your first API call in under 5 minutes.
+En `server.cfg`, define al menos:
 
-This quickstart walks through the basic setup: create an account, generate an API key, and send a test request. The examples use the same request in several languages, so you can start with the one that matches your stack.
+```cfg
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
 
-{% hint style="info" icon="sparkle" %}
-**Customize your first request**
+# Nombre del servidor
+sv_hostname "ALOK2-RP"
 
-Explain what you're building and let AI tweak your quickstart.
+# Licencia de FiveM
+sv_licenseKey "TU_LICENSE_KEY"
 
-<button type="button" class="button primary" data-action="ask" data-icon="gitbook-assistant">What are you building?</button>
-{% endhint %}
+# Recursos
+ensure mapmanager
+ensure chat
+ensure spawnmanager
+ensure sessionmanager
+ensure basic-gamemode
+ensure hardcap
+ensure scoreboard
 
-{% hint style="warning" icon="life-ring" %}
-**Need some help?**
+# Añade aquí tus recursos personalizados
+ensure es_extended
+ensure qb-core
+ensure [tu-recurso]
+```
 
-Troubleshoot common issues or ask for help.
+Cambia `TU_LICENSE_KEY` por tu licencia de FiveM.
 
-<details>
+## Iniciar el servidor
 
-<summary>I get a 401 Unauthorized error</summary>
+1. Abre una terminal en la carpeta raíz del servidor.
+2. Ejecuta el binario de FiveM o el script de inicio adecuado.
 
-Check that your API key is present and valid.
+Por ejemplo, en Windows:
 
-Make sure you replaced `YOUR_API_KEY` in the example.
+```powershell
+cd C:\ruta\a\tu\servidor
+.
+run.cmd +exec server.cfg
+```
 
-Confirm the `Authorization` header uses `Bearer YOUR_API_KEY`.
+En Linux:
 
-</details>
+```bash
+cd /ruta/a/tu/servidor
+bash run.sh +exec server.cfg
+```
 
-<details>
+## Recursos y estructura recomendada
 
-<summary>I get a 400 Bad Request error</summary>
+- `resources/[local]/` o `resources/[esx]/` para recursos locales.
+- `resources/[qb]/` para los recursos de QB-Core.
+- `server.cfg` para cargar y priorizar recursos.
+- `__resource.lua` o `fxmanifest.lua` en cada recurso.
 
-Check your request body first.
+## Notas rápidas
 
-Make sure the JSON is valid and the `message` field is included.
+- Usa `ensure` para cargar recursos automáticamente al iniciar.
+- Para cambios en `server.cfg`, reinicia el servidor.
+- Si usas base de datos, revisa conexiones en `server.cfg` y archivos de configuración del framework.
 
-Also confirm you send `Content-Type: application/json`.
+## Soporte
 
-</details>
-
-<details>
-
-<summary>The request succeeds, but the result is not what I expect</summary>
-
-Start with the sample payload before testing custom input.
-
-Check the response `status` field to confirm whether the request was only queued.
-
-If you change the payload shape, verify the endpoint accepts those fields.
-
-</details>
-
-<details>
-
-<summary>My local example does not run</summary>
-
-Check that your runtime and dependencies are installed.
-
-For JavaScript, install the SDK before running the example.
+- Verifica los logs de la consola para errores al iniciar.
+- Revisa los archivos `server.log` y `citizen.log` si existen.
+- Asegúrate de que todos los recursos requeridos estén presentes y no haya rutas rotas.
 
 For Python, make sure `requests` is available in your environment.
 
